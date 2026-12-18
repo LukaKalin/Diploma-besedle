@@ -1,0 +1,18 @@
+Predizracunavam 1861x1861 obarvanj...
+  0/1861
+  200/1861
+  400/1861
+  600/1861
+  800/1861
+  1000/1861
+  1200/1861
+  1400/1861
+  1600/1861
+  1800/1861
+Predizracun koncan!
+
+Racunam: 5-crkovne Besedle (1861, 6 potez)...
+
+=== 5-crkovne Besedle (1861, 6 potez) ===
+Nakljucna:          3.96507
+Hevristicna:        3.65825

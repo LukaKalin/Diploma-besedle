@@ -1,0 +1,180 @@
+Predizracunavam 500x500 obarvanj...
+  0/500
+  200/500
+  400/500
+Predizracun koncan!
+
+
+
+=== EKSPERIMENT: VPLIV PRAGA MEMOIZACIJE ===
+Nabor: 500 petcrkovnih besed
+
+Racunam: brez omejitve (INT_MAX)...
+  calls=100000 t=3 n=1 memo=7751 hits=5512
+  calls=200000 t=3 n=1 memo=14482 hits=13075
+  calls=300000 t=2 n=6 memo=20932 hits=20770
+  calls=400000 t=2 n=3 memo=27062 hits=28621
+  calls=500000 t=2 n=1 memo=32896 hits=37046
+  calls=600000 t=3 n=1 memo=38626 hits=46060
+  calls=700000 t=3 n=1 memo=44336 hits=54911
+  calls=800000 t=2 n=1 memo=49910 hits=63536
+  calls=900000 t=3 n=1 memo=55207 hits=73012
+  calls=1000000 t=3 n=1 memo=60307 hits=82918
+  calls=1100000 t=3 n=4 memo=65445 hits=92451
+  calls=1200000 t=3 n=1 memo=70345 hits=102299
+  calls=1300000 t=3 n=2 memo=75161 hits=112733
+  calls=1400000 t=2 n=1 memo=79804 hits=123198
+  calls=1500000 t=3 n=2 memo=84687 hits=133392
+  calls=1600000 t=2 n=1 memo=89337 hits=143744
+  calls=1700000 t=2 n=3 memo=94185 hits=154269
+  calls=1800000 t=2 n=1 memo=98619 hits=166115
+  calls=1900000 t=2 n=1 memo=103307 hits=176432
+  calls=2000000 t=2 n=2 memo=108051 hits=187094
+  calls=2100000 t=3 n=1 memo=113038 hits=196747
+  calls=2200000 t=3 n=1 memo=117369 hits=208129
+
+=== brez omejitve (INT_MAX) ===
+V*:                 2.988
+Cas DP:             12.9068s
+Memo size:          121697
+Memo hits:          219462
+Compute calls:      2299711
+Racunam: prag = 100...
+  calls=100000 t=2 n=1 memo=7745 hits=5540
+  calls=200014 t=4 n=2 memo=14490 hits=13060
+  calls=300000 t=2 n=1 memo=20882 hits=20831
+  calls=400006 t=2 n=2 memo=27017 hits=28665
+  calls=500000 t=3 n=3 memo=32845 hits=37053
+  calls=600000 t=3 n=1 memo=38558 hits=46055
+  calls=700000 t=3 n=1 memo=44244 hits=54922
+  calls=800000 t=3 n=1 memo=49828 hits=63460
+  calls=900000 t=4 n=1 memo=55101 hits=73021
+  calls=1000000 t=3 n=2 memo=60180 hits=82926
+  calls=1100000 t=3 n=2 memo=65313 hits=92422
+  calls=1200000 t=3 n=1 memo=70208 hits=102252
+  calls=1300000 t=2 n=1 memo=75001 hits=112701
+  calls=1400000 t=3 n=1 memo=79637 hits=123138
+  calls=1500007 t=3 n=1 memo=84484 hits=133537
+  calls=1600000 t=3 n=1 memo=89075 hits=144114
+  calls=1700001 t=3 n=1 memo=93880 hits=154691
+  calls=1800000 t=3 n=1 memo=98300 hits=166622
+  calls=1900007 t=2 n=1 memo=102963 hits=176895
+  calls=2000000 t=3 n=1 memo=107705 hits=187566
+  calls=2100000 t=2 n=4 memo=112694 hits=197154
+  calls=2200000 t=3 n=1 memo=116973 hits=208568
+  calls=2300000 t=3 n=1 memo=121276 hits=219976
+
+=== prag = 100 ===
+V*:                 2.988
+Cas DP:             12.8365s
+Memo size:          121389
+Memo hits:          220180
+Compute calls:      2302049
+Racunam: prag = 50...
+  calls=100000 t=3 n=3 memo=7730 hits=5523
+  calls=200000 t=3 n=1 memo=14402 hits=13129
+  calls=300000 t=2 n=2 memo=20791 hits=20875
+  calls=400000 t=3 n=2 memo=26870 hits=28752
+  calls=500000 t=4 n=1 memo=32674 hits=37099
+  calls=600000 t=3 n=1 memo=38361 hits=46156
+  calls=700000 t=3 n=1 memo=44030 hits=55047
+  calls=800000 t=2 n=1 memo=49556 hits=63619
+  calls=900000 t=3 n=1 memo=54826 hits=73093
+  calls=1000000 t=3 n=1 memo=59873 hits=83031
+  calls=1100000 t=3 n=5 memo=64969 hits=92559
+  calls=1200004 t=3 n=2 memo=69844 hits=102435
+  calls=1300000 t=3 n=1 memo=74564 hits=112884
+  calls=1400000 t=2 n=1 memo=79159 hits=123355
+  calls=1500000 t=3 n=1 memo=83948 hits=133809
+  calls=1600000 t=2 n=1 memo=88514 hits=144390
+  calls=1700000 t=2 n=2 memo=93284 hits=154996
+  calls=1800000 t=3 n=1 memo=97609 hits=167009
+  calls=1900000 t=3 n=2 memo=102251 hits=177265
+  calls=2000000 t=3 n=3 memo=106907 hits=187999
+  calls=2100000 t=3 n=1 memo=111889 hits=197594
+  calls=2200000 t=3 n=1 memo=116087 hits=209175
+  calls=2300000 t=2 n=1 memo=120339 hits=220579
+
+=== prag = 50 ===
+V*:                 2.988
+Cas DP:             12.7912s
+Memo size:          120637
+Memo hits:          221264
+Compute calls:      2306144
+Racunam: prag = 20...
+  calls=100000 t=3 n=1 memo=7503 hits=5537
+  calls=200000 t=2 n=1 memo=13939 hits=13179
+  calls=300000 t=2 n=1 memo=20005 hits=20993
+  calls=400000 t=2 n=2 memo=25822 hits=28910
+  calls=500000 t=3 n=1 memo=31330 hits=37312
+  calls=600000 t=2 n=1 memo=36721 hits=46394
+  calls=700000 t=2 n=1 memo=42118 hits=55315
+  calls=800000 t=3 n=1 memo=47337 hits=63839
+  calls=900000 t=2 n=3 memo=52384 hits=73301
+  calls=1000002 t=3 n=1 memo=57091 hits=83259
+  calls=1100006 t=3 n=1 memo=61993 hits=92769
+  calls=1200000 t=3 n=1 memo=66639 hits=102675
+  calls=1300000 t=3 n=3 memo=71066 hits=113012
+  calls=1400000 t=3 n=1 memo=75434 hits=123339
+  calls=1500000 t=4 n=2 memo=79934 hits=133812
+  calls=1600000 t=3 n=1 memo=84202 hits=144481
+  calls=1700000 t=2 n=1 memo=88762 hits=155141
+  calls=1800000 t=3 n=1 memo=92842 hits=166834
+  calls=1900000 t=3 n=2 memo=97163 hits=177657
+  calls=2000000 t=3 n=1 memo=101417 hits=188411
+  calls=2100000 t=2 n=3 memo=106260 hits=197898
+  calls=2200000 t=3 n=3 memo=110250 hits=209467
+  calls=2300000 t=2 n=3 memo=114280 hits=220809
+
+=== prag = 20 ===
+V*:                 2.988
+Cas DP:             12.9605s
+Memo size:          115347
+Memo hits:          223769
+Compute calls:      2325850
+Racunam: brez memo (prag = 0)...
+  calls=100000 t=2 n=1 memo=0 hits=0
+  calls=200000 t=3 n=1 memo=0 hits=0
+  calls=300000 t=4 n=1 memo=0 hits=0
+  calls=400000 t=3 n=5 memo=0 hits=0
+  calls=500001 t=4 n=1 memo=0 hits=0
+  calls=600000 t=4 n=1 memo=0 hits=0
+  calls=700000 t=3 n=1 memo=0 hits=0
+  calls=800000 t=3 n=1 memo=0 hits=0
+  calls=900003 t=2 n=1 memo=0 hits=0
+  calls=1000000 t=2 n=1 memo=0 hits=0
+  calls=1100005 t=3 n=1 memo=0 hits=0
+  calls=1200000 t=4 n=1 memo=0 hits=0
+  calls=1300000 t=3 n=1 memo=0 hits=0
+  calls=1400000 t=2 n=1 memo=0 hits=0
+  calls=1500000 t=2 n=3 memo=0 hits=0
+  calls=1600002 t=3 n=2 memo=0 hits=0
+  calls=1700000 t=5 n=3 memo=0 hits=0
+  calls=1800002 t=5 n=3 memo=0 hits=0
+  calls=1900004 t=3 n=1 memo=0 hits=0
+  calls=2000000 t=2 n=1 memo=0 hits=0
+  calls=2100000 t=3 n=1 memo=0 hits=0
+  calls=2200000 t=3 n=1 memo=0 hits=0
+  calls=2300000 t=2 n=2 memo=0 hits=0
+  calls=2400000 t=3 n=1 memo=0 hits=0
+  calls=2500000 t=5 n=2 memo=0 hits=0
+  calls=2600000 t=3 n=1 memo=0 hits=0
+  calls=2700000 t=2 n=2 memo=0 hits=0
+  calls=2800000 t=3 n=1 memo=0 hits=0
+  calls=2900000 t=3 n=1 memo=0 hits=0
+  calls=3000007 t=3 n=1 memo=0 hits=0
+  calls=3100000 t=3 n=1 memo=0 hits=0
+  calls=3200000 t=3 n=1 memo=0 hits=0
+  calls=3300000 t=3 n=1 memo=0 hits=0
+  calls=3400000 t=3 n=1 memo=0 hits=0
+  calls=3500004 t=3 n=1 memo=0 hits=0
+  calls=3600000 t=3 n=1 memo=0 hits=0
+  calls=3700000 t=3 n=3 memo=0 hits=0
+  calls=3800010 t=3 n=1 memo=0 hits=0
+
+=== brez memo (prag = 0) ===
+V*:                 2.988
+Cas DP:             27.6468s
+Memo size:          0
+Memo hits:          0
+Compute calls:      3850747

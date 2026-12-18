@@ -214,7 +214,8 @@ double compute_V(
     const std::vector<std::string>& kandidati,
     const std::vector<std::string>& vsi_slovar,
     int t,
-    int max_potez)
+    int max_potez,
+    int max_memo_n = INT_MAX)
 {
     int n = (int)kandidati.size();
 #pragma omp atomic
@@ -238,9 +239,10 @@ double compute_V(
     if (n == 1) return 1.0;
     if (n == 2) return 1.5;
 
-    // Preveri memoizacijsko tabelo – če je bil ta nabor kandidatov že izračunan, vrni shranjeno vrednost.
-    std::string k = kljuc(kandidati);
-    {
+    bool uporabi_memo = (n <= max_memo_n);
+    std::string k;
+    if (uporabi_memo) {
+        k = kljuc(kandidati);
         std::lock_guard<std::mutex> lock(memo_mutex);
         auto it = memo.find(k);
         if (it != memo.end()) {
@@ -249,7 +251,6 @@ double compute_V(
         }
     }
 
-    // Optimizacija: kandidati se preizkusijo pred ostalimi besedami iz slovarja.
     double najboljsa_vrednost = 1e18;
 
     std::set<std::string> kandidati_set(kandidati.begin(), kandidati.end());
@@ -274,7 +275,6 @@ double compute_V(
                 prehodi.find(std::string(word_len, 'S')) != prehodi.end())
                 continue;
 
-            // izračunamo optimistično oceno vrednosti tega ugibanja
             double vrednost = 1.0;
             for (const auto& par : prehodi) {
                 if (par.first == vse_zelene) continue;
@@ -301,7 +301,7 @@ double compute_V(
                 double prob = par2.first;
                 const std::vector<std::string>& naslednji = par2.second;
 
-                double v_naslednji = compute_V(naslednji, vsi_slovar, t + 1, max_potez);
+                double v_naslednji = compute_V(naslednji, vsi_slovar, t + 1, max_potez, max_memo_n);
                 vrednost += prob * v_naslednji;
 
                 if (vrednost >= lokalna_najboljsa) {
@@ -321,7 +321,7 @@ double compute_V(
         }
     }
 
-    {
+    if (uporabi_memo) {
         std::lock_guard<std::mutex> lock(memo_mutex);
         memo[k] = najboljsa_vrednost;
     }
@@ -395,6 +395,7 @@ double evaluiraj(
 int simuliraj_optimalno(
     const std::string& skrita,
     const std::vector<std::string>& resitve,
+    const std::vector<std::string>& vsi_slovar,
     int max_potez)
 {
     std::vector<std::string> kandidati = resitve;
@@ -410,11 +411,11 @@ int simuliraj_optimalno(
                 return poteze;
         }
 
-        // Poišči najboljše ugibanje med kandidati
+        // Poišči najboljše ugibanje med VSEMI besedami slovarja
         std::string najboljse = kandidati[0];
         double najboljsa_v = 1e18;
 
-        for (const auto& ugibanje : kandidati) {
+        for (const auto& ugibanje : vsi_slovar) {
             auto prehodi = get_transitions(kandidati, ugibanje);
             double vrednost = 1.0;
             bool ok = true;
@@ -441,13 +442,14 @@ int simuliraj_optimalno(
 // Evaluira optimalno strategijo in vrne povprečje
 double evaluiraj_optimalno(
     const std::vector<std::string>& resitve,
+    const std::vector<std::string>& vsi_slovar,
     int max_potez)
 {
     double skupaj = 0;
     std::map<int, int> porazdelitev;
 
     for (const auto& skrita : resitve) {
-        int p = simuliraj_optimalno(skrita, resitve, max_potez);
+        int p = simuliraj_optimalno(skrita, resitve, vsi_slovar, max_potez);
         skupaj += p;
         porazdelitev[p]++;
     }
@@ -471,7 +473,12 @@ int main() {
     auto resitve_3_300 = nalozi_besede("resitve_3_300.txt");
     auto resitve_4_300 = nalozi_besede("resitve_4_300.txt");
     auto resitve_4_500 = nalozi_besede("resitve_4_500.txt");
+    auto resitve_5_200 = nalozi_besede("resitve_5_200.txt");
     auto resitve_5_500 = nalozi_besede("resitve_5_500.txt");
+    auto resitve_5_750 = nalozi_besede("resitve_5_750.txt");
+    auto resitve_5_1000 = nalozi_besede("resitve_5_1000.txt");
+    auto resitve_5_1200 = nalozi_besede("resitve_5_1200.txt");
+    auto resitve_5_1500 = nalozi_besede("resitve_5_1500.txt");
     auto resitve_5_1861 = nalozi_besede("besedle_resitve.txt");
     auto resitve_6 = nalozi_besede("resitve_6.txt");
     auto resitve_7 = nalozi_besede("resitve_7.txt");
@@ -495,7 +502,12 @@ int main() {
         {"3-crkovne (300, 9 potez)",          resitve_3_300,  9},
         {"4-crkovne (300, 8 potez)",          resitve_4_300,  8},
         {"4-crkovne (500, 8 potez)",          resitve_4_500,  8},
+        {"5-crkovne (200, 6 potez)",          resitve_5_200,  6},
         {"5-crkovne (500, 6 potez)",          resitve_5_500,  6},
+        {"5-crkovne (750, 6 potez)",          resitve_5_750,  6},
+        {"5-crkovne (1000, 6 potez)",         resitve_5_1000, 6},
+        {"5-crkovne (1200, 6 potez)",         resitve_5_1200, 6},
+        {"5-crkovne (1500, 6 potez)",         resitve_5_1500, 6},
         {"5-crkovne Besedle (1861, 6 potez)", resitve_5_1861, 6},
         {"6-crkovne  (2566, 7 potez)",        resitve_6,      7},
         {"7-crkovne  (2943, 7 potez)",        resitve_7,      7},
@@ -528,11 +540,11 @@ int main() {
         std::cout << "Eksperimentalna potrditev...\n";
         std::cout.flush();
         auto start_exp = std::chrono::high_resolution_clock::now();
-        double exp_v = evaluiraj_optimalno(test.besede, test.max_potez);
+        double exp_v = evaluiraj_optimalno(test.besede, test.besede, test.max_potez);
         auto end_exp = std::chrono::high_resolution_clock::now();
         double sek_exp = std::chrono::duration<double>(end_exp - start_exp).count();
 
-        //// Korak 3: primerjava strategij
+        //// korak 3: primerjava strategij
         srand(42);
         double nakljucna = evaluiraj(test.besede, 0);
         double hevristicna = evaluiraj(test.besede, 1);
@@ -562,7 +574,7 @@ int main() {
         }
 
         std::cout << "\n=== " << test.ime << " ===\n";
-        std::cout << "V* (izracunan):     " << v << "\n";
+        std::cout << "V*:                 " << v << "\n";
         std::cout << "V* (eksperiment):   " << exp_v << "\n";
         std::cout << "Razlika:            " << std::abs(v - exp_v) << "\n";
         std::cout << "Cas DP:             " << sek << "s\n";
@@ -570,9 +582,48 @@ int main() {
         std::cout << "Nakljucna:          " << nakljucna << "\n";
         std::cout << "Hevristicna:        " << hevristicna << "\n";
         std::cout << "Memo size:          " << memo.size() << "\n";
+        std::cout << "Memo hits:          " << memo_hits << "\n";
         std::cout << "Compute calls:      " << compute_calls << "\n";
         std::cout << "Optimalni zacetek:  " << najboljsi_zacetek << "\n\n";
         std::cout.flush();
+    }
+
+    // Eksperiment: vpliv praga memoizacije (petcrkovne besede)
+    struct NaborMemo { std::string ime; std::vector<std::string> besede; };
+    std::vector<NaborMemo> nabori_memo = {
+        {"200 besed",  resitve_5_200},
+        {"500 besed",  resitve_5_500},
+        {"750 besed",  resitve_5_750},
+        {"1000 besed", resitve_5_1000},
+    };
+    struct TestMemo { std::string opis; int max_memo_n; };
+    std::vector<TestMemo> testi_memo = {
+        {"brez omejitve (INT_MAX)", INT_MAX},
+        {"prag = 100",             100},
+        {"prag = 50",              50},
+        {"prag = 20",              20},
+        {"brez memo (prag = 0)",   0},
+    };
+    for (const auto& nabor : nabori_memo) {
+        predizracunaj(nabor.besede, nabor.besede);
+        std::cout << "\n\n=== EKSPERIMENT: VPLIV PRAGA MEMOIZACIJE ===\n";
+        std::cout << "Nabor: " << nabor.ime << "\n\n";
+        std::cout.flush();
+        for (const auto& tm : testi_memo) {
+            memo.clear(); memo_hits = 0; compute_calls = 0;
+            std::cout << "Racunam: " << nabor.ime << ", " << tm.opis << "...\n"; std::cout.flush();
+            auto zacetek = std::chrono::high_resolution_clock::now();
+            double v = compute_V(nabor.besede, nabor.besede, 0, 6, tm.max_memo_n);
+            auto konec = std::chrono::high_resolution_clock::now();
+            double cas = std::chrono::duration<double>(konec - zacetek).count();
+            std::cout << "\n=== " << nabor.ime << ", " << tm.opis << " ===\n";
+            std::cout << "V*:                 " << v << "\n";
+            std::cout << "Cas DP:             " << cas << "s\n";
+            std::cout << "Memo size:          " << memo.size() << "\n";
+            std::cout << "Memo hits:          " << memo_hits << "\n";
+            std::cout << "Compute calls:      " << compute_calls << "\n";
+            std::cout.flush();
+        }
     }
 
     return 0;

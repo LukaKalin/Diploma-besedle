@@ -1,0 +1,49 @@
+Predizracunavam 200x200 obarvanj...
+  0/200
+Predizracun koncan!
+
+
+
+=== EKSPERIMENT: VPLIV PRAGA MEMOIZACIJE ===
+Nabor: 200 petcrkovnih besed
+
+Racunam: brez omejitve (INT_MAX)...
+
+=== brez omejitve (INT_MAX) ===
+V*:                 2.73
+Cas DP:             0.141276s
+Memo size:          4154
+Memo hits:          1757
+Compute calls:      50993
+Racunam: prag = 100...
+
+=== prag = 100 ===
+V*:                 2.73
+Cas DP:             0.147378s
+Memo size:          4506
+Memo hits:          2060
+Compute calls:      56090
+Racunam: prag = 50...
+
+=== prag = 50 ===
+V*:                 2.73
+Cas DP:             0.149641s
+Memo size:          4465
+Memo hits:          1975
+Compute calls:      55433
+Racunam: prag = 20...
+
+=== prag = 20 ===
+V*:                 2.73
+Cas DP:             0.148045s
+Memo size:          4219
+Memo hits:          1983
+Compute calls:      54911
+Racunam: brez memo (prag = 0)...
+
+=== brez memo (prag = 0) ===
+V*:                 2.73
+Cas DP:             0.215198s
+Memo size:          0
+Memo hits:          0
+Compute calls:      58155
